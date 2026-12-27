@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SRPC Prep">
+<title>SRPC Prep</title>
+<style>
+:root{--bg:#0d1319;--panel:#151f28;--panel2:#1c2934;--line:#2a3946;--text:#edf2f4;--muted:#9aabb6;--green:#a6b88a;--green2:#536b48;--amber:#d6b36c;--red:#d17b70;--blue:#8baec1;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;background:linear-gradient(145deg,#1b2932,#111820);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.topline{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800}.brand{font-size:24px;font-weight:900;letter-spacing:1px;margin-top:3px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.status{font-size:10px;border:1px solid #526849;color:#c3d2a8;padding:6px 9px;border-radius:30px;letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:17px 15px 24px}.screen{display:none}.screen.active{display:block}
+h2{font-size:18px;margin:4px 0 13px}h3{font-size:14px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px}.stat{font-size:25px;font-weight:850;margin:5px 0}.statlabel{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.hero{background:linear-gradient(135deg,#273a31,#17242a 75%);border:1px solid #405442;border-radius:20px;padding:17px;margin-bottom:13px}.hero .tag{font-size:10px;color:#c8d8b0;letter-spacing:1.3px;font-weight:800}.hero h2{font-size:22px;margin:7px 0}.hero p{margin:5px 0;color:#c0c9c5;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:10px;border-radius:30px;padding:5px 9px;background:#293a32;color:#c5d6ac;white-space:nowrap}
+.progress{height:7px;background:#293641;border-radius:10px;overflow:hidden}.progress>span{display:block;height:100%;background:var(--green);border-radius:10px;width:0}
+.btn{border:0;background:var(--green);color:#10170f;font-weight:800;border-radius:12px;padding:12px 15px;width:100%;margin-top:8px}.btn.secondary{background:#2a3945;color:var(--text);border:1px solid #3a4c5a}.btn.warn{background:#6c3d38;color:#fff}.btn.smallbtn{width:auto;padding:8px 11px;font-size:12px;margin:0}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#111a21ee;backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:6px 2px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green);font-weight:800}
+.field{margin:10px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0e171e;color:var(--text);border:1px solid #354653;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:72px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.session{padding:12px 0;border-top:1px solid var(--line)}.session:first-of-type{border-top:0}.session strong{font-size:13px}.session .meta{font-size:11px;color:var(--muted);margin-top:4px}
+.weekrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.weeknum{width:33px;height:33px;border-radius:10px;background:#26343e;display:grid;place-items:center;font-weight:800;font-size:12px}.weekrow.current .weeknum{background:var(--green);color:#111}.weekrow .wkinfo{flex:1}.weekrow .wkinfo b{font-size:12px}.weekrow .wkinfo div{font-size:10px;color:var(--muted);margin-top:3px}
+.logitem{border-bottom:1px solid var(--line);padding:12px 0}.logitem:last-child{border:0}.logitem b{font-size:13px}.logitem p{font-size:11px;color:var(--muted);margin:4px 0}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 13px}.tab{white-space:nowrap;background:#1a2730;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:30px;font-size:11px}.tab.active{background:#344638;border-color:#647d55;color:#e4edd8}
+.notice{font-size:11px;line-height:1.5;color:#c4cdd2;background:#202c34;border-left:3px solid var(--amber);padding:10px 12px;border-radius:8px;margin:10px 0}.daycard{background:#101920;border:1px solid #2a3946;border-radius:13px;padding:12px;margin:9px 0}.daycard h4{margin:0;font-size:13px}.daycard p{font-size:11px;line-height:1.5;color:#c2cbd0;margin:7px 0}.daycard .focus{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.8px}.daycard ul{padding-left:17px;margin:7px 0;color:#c2cbd0;font-size:11px;line-height:1.6}.stretch{border-top:1px solid #2a3946;margin-top:9px;padding-top:8px;color:#aebdc5;font-size:10px;line-height:1.55}.weekrow{cursor:pointer}.weekrow.selected{background:#1c2b32;border-radius:10px;padding-left:8px;padding-right:8px}
+canvas{width:100%;height:160px;background:#101920;border-radius:12px}
+.hidden{display:none!important}
+@media(min-width:650px){main{padding-top:24px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="topline"><div><div class="eyebrow">PERSONAL TRAINING SYSTEM</div><div class="brand">SRPC PREP</div><div class="sub">9-month endurance & load-carriage programme</div></div><div class="status">FIELD READY</div></div></header>
+<main>
+<section id="dashboard" class="screen active">
+ <div class="hero"><div class="tag">MISSION OBJECTIVE · 4-DAY APTITUDE</div><h2>100 km. Four consecutive days.</h2><p>Build the endurance, strength and recovery capacity to complete the loaded march sequence.</p><div class="row" style="margin-top:14px"><span class="small">Programme progress</span><b id="overallPct">0%</b></div><div class="progress" style="margin-top:7px"><span id="overallBar"></span></div></div>
+ <div class="grid">
+  <div class="card"><div class="statlabel">Current week</div><div class="stat" id="dashWeek">01 / 36</div><div class="tiny">Nine-month plan</div></div>
+  <div class="card"><div class="statlabel">Sessions logged</div><div class="stat" id="dashSessions">0</div><div class="tiny">Across all training</div></div>
+  <div class="card"><div class="statlabel">March distance</div><div class="stat" id="dashKm">0 km</div><div class="tiny">Total logged</div></div>
+  <div class="card"><div class="statlabel">Total pack load</div><div class="stat" id="dashLoad">0 kg·km</div><div class="tiny">Distance × pack weight</div></div>
+ </div>
+ <div class="card"><div class="row"><h3>Today's training</h3><span class="pill" id="todayPill">WEEK 1</span></div><div id="todayWorkout"></div><button class="btn" onclick="openLogForToday()">LOG THIS SESSION</button></div>
+ <div class="card"><div class="row"><h3>Next milestone</h3><span class="tiny">PHASE 1</span></div><b id="milestoneTitle">Build the foundations</b><p class="small muted" id="milestoneText">Establish consistent training and adapt gradually to loaded walking.</p></div>
+ <div class="notice">Training plan is a progressive preparation framework, not a verified military assessment specification. Confirm the current march standards and load definition with 4/73.</div>
+</section>
+
+<section id="plan" class="screen">
+ <h2>Training plan</h2><p class="small muted">Select any week to see all seven days, including exercise prescriptions, walking sessions, warm-ups and flexibility. Later-phase loads are provisional and must be adjusted after reviewing recovery.</p>
+ <div class="tabs" id="phaseTabs">
+  <button class="tab active" onclick="setPhase(0)">Wk 1–12</button><button class="tab" onclick="setPhase(1)">Wk 13–24</button><button class="tab" onclick="setPhase(2)">Wk 25–36</button>
+ </div>
+ <div class="card"><div class="row"><h3 id="phaseTitle">Phase 1 · Foundations</h3><span class="pill" id="phasePill">BASE</span></div><p class="small muted" id="phaseDesc">Build aerobic fitness, general strength and tolerance to carrying a light Bergen.</p></div>
+ <div class="card" id="weekList"></div>
+ <div class="card"><div class="row"><h3 id="selectedWeekTitle">Week 1 · Daily sessions</h3><span class="pill">DAY-BY-DAY</span></div><div id="weekDetail"></div></div>
+ <div class="card"><h3>Weekly structure</h3>
+  <div class="session"><strong>Monday · Strength A</strong><div class="meta">Deadlift, split squat, Romanian deadlift, calf raises, plank.</div></div>
+  <div class="session"><strong>Tuesday · Run</strong><div class="meta">Easy aerobic running, with controlled faster efforts introduced later.</div></div>
+  <div class="session"><strong>Wednesday · Rest</strong><div class="meta">Recovery, sleep and normal daily movement.</div></div>
+  <div class="session"><strong>Thursday · Loaded march</strong><div class="meta">Shorter pack-conditioning session.</div></div>
+  <div class="session"><strong>Friday · Strength B</strong><div class="meta">Bench, shoulder press, row, farmer carries and core.</div></div>
+  <div class="session"><strong>Saturday · Longer march</strong><div class="meta">Progressive endurance walk with Bergen.</div></div>
+  <div class="session"><strong>Sunday · Rest</strong><div class="meta">Full rest.</div></div>
+ </div>
+</section>
+
+<section id="log" class="screen">
+ <h2>Log a session</h2>
+ <div class="tabs"><button class="tab active" onclick="setLogType('march',this)">Loaded march</button><button class="tab" onclick="setLogType('run',this)">Run</button><button class="tab" onclick="setLogType('strength',this)">Strength</button><button class="tab" onclick="setLogType('other',this)">Other</button></div>
+ <form id="logForm">
+  <input type="hidden" id="logType" value="march">
+  <div class="field"><label>Date</label><input id="logDate" type="date" required></div>
+  <div class="field"><label>Session name</label><input id="logName" placeholder="e.g. Thursday loaded march"></div>
+  <div class="two" id="marchFields">
+   <div class="field"><label>Distance (km)</label><input id="distance" type="number" step=".1" min="0" placeholder="5"></div>
+   <div class="field"><label>Pack weight (kg)</label><input id="pack" type="number" step=".1" min="0" placeholder="5"></div>
+   <div class="field"><label>Duration (hh:mm)</label><input id="duration" placeholder="01:00"></div>
+   <div class="field"><label>Elevation gain (m)</label><input id="elevation" type="number" min="0" placeholder="Optional"></div>
+  </div>
+  <div class="two hidden" id="runFields">
+   <div class="field"><label>Distance (km)</label><input id="runDistance" type="number" step=".1" min="0"></div>
+   <div class="field"><label>Duration (hh:mm)</label><input id="runDuration" placeholder="00:35"></div>
+  </div>
+  <div class="field hidden" id="strengthFields"><label>Exercises / sets / weights</label><textarea id="strengthNotes" placeholder="Deadlift 3×5 @ 60 kg&#10;Split squat 3×8 each leg"></textarea></div>
+  <div class="field"><label>Effort (RPE 1–10)</label><input id="rpe" type="number" min="1" max="10" placeholder="6"></div>
+  <div class="field"><label>Feet / recovery notes</label><textarea id="notes" placeholder="Hotspots, soreness, sleep, energy, terrain..."></textarea></div>
+  <button class="btn" type="submit">SAVE SESSION</button>
+ </form>
+ <div class="card" style="margin-top:15px"><h3>Optional GPS tracking</h3><p class="small muted">GPS requires location permission and a secure website connection (HTTPS). Your route is kept in this app on this device.</p><div class="row"><span id="gpsStatus" class="small muted">GPS not running</span><span class="pill" id="gpsDistance">0.00 km</span></div><div class="two"><button class="btn secondary" onclick="startGPS()">START GPS</button><button class="btn warn" onclick="stopGPS()">STOP GPS</button></div><button class="btn secondary" onclick="saveGPSLog()">SAVE GPS SESSION</button><div class="tiny" id="gpsCoords" style="margin-top:8px">No GPS points recorded.</div></div>
+</section>
+
+<section id="progress" class="screen">
+ <h2>Progress & performance</h2>
+ <div class="grid">
+  <div class="card"><div class="statlabel">Marches logged</div><div class="stat" id="pMarches">0</div></div>
+  <div class="card"><div class="statlabel">March km</div><div class="stat" id="pKm">0</div></div>
+  <div class="card"><div class="statlabel">Longest march</div><div class="stat" id="pLongest">0 km</div></div>
+  <div class="card"><div class="statlabel">Heaviest pack</div><div class="stat" id="pHeaviest">0 kg</div></div>
+ </div>
+ <div class="card"><h3>March distance over time</h3><canvas id="chart" width="600" height="220"></canvas><p class="tiny">Each bar represents one logged march.</p></div>
+ <div class="card"><h3>Recent activity</h3><div id="recentLogs" class="small muted">No sessions logged yet.</div></div>
+</section>
+
+<section id="settings" class="screen">
+ <h2>Settings & data</h2>
+ <div class="card"><h3>Programme start date</h3><div class="field"><label>Choose your Week 1 start date</label><input type="date" id="startDate"></div><button class="btn" onclick="saveStartDate()">SAVE START DATE</button><p class="tiny">The plan week is calculated from this date. You can change it at any time.</p></div>
+ <div class="card"><h3>Personal baseline</h3><div class="field"><label>Bodyweight (kg)</label><input id="bodyweight" type="number" step=".1" placeholder="Enter current weight"></div><div class="field"><label>Baseline 5.1-mile run time (minutes)</label><input id="baselineRun" type="number" step=".1" placeholder="55"></div><button class="btn" onclick="saveBaseline()">SAVE BASELINE</button></div>
+ <div class="card"><h3>Backup your training data</h3><p class="small muted">Export a JSON backup regularly. Data is stored in this browser on this iPhone and may be lost if website data is cleared or the browser is reset.</p><button class="btn" onclick="exportData()">EXPORT BACKUP</button><div class="field"><label>Restore from backup file</label><input type="file" id="importFile" accept=".json,application/json"></div><button class="btn secondary" onclick="importData()">IMPORT BACKUP</button></div>
+ <div class="card"><h3>Reset app data</h3><p class="small muted">Permanently clears locally stored training logs and settings.</p><button class="btn warn" onclick="resetData()">DELETE ALL LOCAL DATA</button></div>
+ <div class="notice">Privacy: this app has no account, analytics or server database. Workout records and GPS points are stored in local browser storage on your device. GPS is only used when you press Start GPS.</div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-screen="dashboard" onclick="showScreen('dashboard',this)"><span>▦</span>HOME</button>
+ <button data-screen="plan" onclick="showScreen('plan',this)"><span>☷</span>PLAN</button>
+ <button data-screen="log" onclick="showScreen('log',this)"><span>＋</span>LOG</button>
+ <button data-screen="progress" onclick="showScreen('progress',this)"><span>↗</span>PROGRESS</button>
+</nav>
+<script>
+const marchPlan=[
+[5,5,8,5],[5,6,9,6],[6,6,10,8],[4,5,7,5],[6,8,10,8],[7,8,12,10],
+[8,10,14,10],[5,6,8,6],[7,10,12,10],[8,10,14,12],[8,12,16,12],[5,8,10,8]
+];
+const runPlan=["30–35 min easy","30–35 min easy","40 min easy","30 min easy","35–40 min easy + 4×1 min quicker","35–40 min easy + 4×1 min quicker","45 min easy","30 min easy","40–45 min + 5×2 min quicker","40–45 min + 5×2 min quicker","50 min easy","35 min easy"];
+const phases=[
+{title:"Phase 1 · Foundations",pill:"BASE",desc:"Build aerobic fitness, general strength and tolerance to carrying a light Bergen.",weeks:"1–12"},
+{title:"Phase 2 · Build capacity",pill:"BUILD",desc:"Progress endurance and load carriage. Add controlled back-to-back work only when recovery is good.",weeks:"13–24"},
+{title:"Phase 3 · Specific preparation",pill:"SPECIFIC",desc:"Develop multi-day durability and assessment-specific pacing. Final training targets must be adjusted to your response and confirmed assessment details.",weeks:"25–36"}
+];
+let state=JSON.parse(localStorage.getItem("srpcPrepData")||'{"logs":[],"startDate":"","baseline":{},"gps":[],"completed":[]}');
+let currentPhase=0, gpsWatch=null, gpsPoints=[], gpsKm=0, logType="march";
+function persist(){localStorage.setItem("srpcPrepData",JSON.stringify(state));refreshAll()}
+function dayDiff(a,b){return Math.floor((b-a)/86400000)}
+function currentWeek(){if(!state.startDate)return 1;let d=dayDiff(new Date(state.startDate+"T00:00:00"),new Date());return Math.max(1,Math.min(36,Math.floor(d/7)+1))}
+function showScreen(id,btn){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="progress")drawChart()}
+function setPhase(n){currentPhase=n;selectedWeek=n*12+1;document.querySelectorAll("#phaseTabs .tab").forEach((b,i)=>b.classList.toggle("active",i===n));renderWeeks()}
+let selectedWeek=1;
+const marchProgression=[
+ [5,5,8,5],[5,6,9,6],[6,6,10,8],[4,5,7,5],[6,8,10,8],[7,8,12,10],
+ [8,10,14,10],[5,6,8,6],[7,10,12,10],[8,10,14,12],[8,12,16,12],[5,8,10,8],
+ [6,8,12,8],[7,8,13,8],[7,10,14,10],[5,8,9,8],[8,10,15,10],[8,10,16,10],
+ [9,12,18,12],[6,8,11,8],[9,12,18,12],[10,12,20,12],[10,14,22,14],[7,10,14,10],
+ [10,14,20,14],[10,14,22,16],[12,16,24,16],[7,12,15,12],[12,16,24,18],[12,18,26,18],
+ [14,18,28,20],[8,14,18,14],[12,18,24,18],[10,16,20,16],[8,12,16,12],[5,8,10,8]
+];
+function strengthA(){return `<ul><li>Deadlift 3×5 (moderate, leave 2–3 reps in reserve)</li><li>Dumbbell split squat 3×8 each leg</li><li>Romanian deadlift 3×10</li><li>Standing calf raise 3×15</li><li>Plank 3×30–45 sec</li></ul>`}
+function strengthB(){return `<ul><li>Bench press 3×8</li><li>Standing shoulder press 3×8</li><li>Barbell row 3×10</li><li>Farmer carry 4×30 m</li><li>Side plank 3×30 sec each side</li></ul>`}
+function warmup(kind){if(kind==='strength')return 'Warm-up: 5–8 min easy bike or brisk walk, then 10 bodyweight squats, 10 hip hinges, 10 arm circles and 2 lighter warm-up sets for the first lift.';if(kind==='run')return 'Warm-up: 5 min brisk walk, then 5 min easy jog; finish with gentle calf/ankle movements. Cool down with 5 min walking.';if(kind==='march')return 'Warm-up: 5–8 min easy walk, ankle circles, 10 calf raises, 10 leg swings each side and 5 controlled step-ups per leg. Start the first kilometre gently.';return 'Keep movement easy and comfortable; this is recovery, not another workout.'}
+function stretch(kind){let base='After the session: calf stretch 2×30 sec each side; hip-flexor stretch 2×30 sec each side; hamstring stretch 2×30 sec each side; glute figure-four stretch 2×30 sec each side. Gentle, no bouncing.';if(kind==='strength')return base+' Add chest doorway stretch and lat stretch, 2×20–30 sec each.';if(kind==='run'||kind==='march')return base+' Add foot rolling with a ball for 60 sec per foot and gentle ankle mobility.';return 'Optional 8–10 min mobility: ankle rocks 10 each side, cat-cow 8 reps, 90/90 hip switches 8 each side, thoracic rotations 8 each side, child’s pose 30 sec. No painful forcing.'}
+function weekSessionData(w){
+ let m=marchProgression[w-1]||marchProgression[35], run=runPlan[Math.min(w,12)-1];
+ let easyRun=w<=12?run:w<=24?(w%4===0?'30–35 min easy recovery run':'40–50 min conversational run; every other week include 4–6×2 min controlled quicker running with 2 min easy jog'):(w%4===0?'30 min easy':'40–55 min easy aerobic run; occasional short controlled intervals only if recovered');
+ let a=strengthA(),b=strengthB();
+ let thursday=`Loaded march ${m[0]} km with ${m[1]} kg total pack weight. Comfortable brisk walk, even effort, no running. Keep shoulders relaxed and avoid overstriding.`;
+ let saturday=`Long loaded march ${m[2]} km with ${m[3]} kg total pack weight. Conversational effort; practise drinking, eating and foot checks. Choose forgiving terrain initially.`;
+ if(w>=25){thursday+=` Treat as a specific endurance session, not a race.`;saturday+=` Keep the final third controlled; do not add extra distance if pace or gait deteriorates.`}
+ if(w>=33){thursday='Controlled loaded walk '+m[0]+' km with '+m[1]+' kg. Reduce effort if carrying fatigue; this is not a maximal test.';saturday='Reduced-volume long walk '+m[2]+' km with '+m[3]+' kg. Prioritise freshness and foot health.'}
+ if(w%4===0){a=a.replace('3×5','2×5').replace('3×8','2×8').replace('3×10','2×10');b=b.replaceAll('3×8','2×8').replace('3×10','2×10');}
+ let runDetail=`${easyRun}. Keep most running at a pace where you can speak in full sentences.`;
+ let wed=w<=12?'Rest day. Optional 15–20 min relaxed, unweighted walk only if it helps you loosen up.': 'Recovery day. Optional 20–30 min very easy walk, no pack, if legs feel good.';
+ let fri=w<=24?'Strength B session. Keep 2–3 good repetitions in reserve; no sets to failure.': 'Strength B at reduced/moderate effort. Keep the upper-body work crisp; avoid soreness before the long march.';
+ let sun='Full rest. Normal daily movement only. Review feet, sleep and soreness; do not make up missed sessions.';
+ if(w>=33){wed='Rest and gentle mobility only.';fri='Short upper-body maintenance: bench 2×6, row 2×8, shoulder press 2×6, then stop well before fatigue.';sun='Full rest and recovery. No extra training.'}
+ return [
+  {day:'Monday',name:'Strength A · Lower body & trunk',type:'strength',focus:'STRENGTH',detail:'Build leg and hip strength for load carriage.',body:a,warm:warmup('strength'),stretch:stretch('strength')},
+  {day:'Tuesday',name:'Run · Aerobic fitness',type:'run',focus:'RUNNING',detail:runDetail,body:'Finish feeling that you could have continued. If running causes joint or tendon pain, substitute 30–40 min easy cycling and review symptoms.',warm:warmup('run'),stretch:stretch('run')},
+  {day:'Wednesday',name:'Recovery / mobility',type:'rest',focus:'RECOVERY',detail:wed,body:'Do the mobility routine below if comfortable. Avoid turning recovery into a hard session.',warm:'',stretch:stretch('rest')},
+  {day:'Thursday',name:'Loaded march · Short',type:'march',focus:'LOAD CARRIAGE',detail:thursday,body:'Check pack fit before leaving. Carry water appropriate to conditions. Stop for hotspots and check feet afterwards.',warm:warmup('march'),stretch:stretch('march')},
+  {day:'Friday',name:'Strength B · Upper body & carries',type:'strength',focus:'STRENGTH',detail:fri,body:b,warm:warmup('strength'),stretch:stretch('strength')},
+  {day:'Saturday',name:'Loaded march · Long',type:'march',focus:'ENDURANCE',detail:saturday,body:'Fuel on longer sessions: take regular drinks and some carbohydrate. Record duration, pack weight, terrain, RPE and any hotspots.',warm:warmup('march'),stretch:stretch('march')},
+  {day:'Sunday',name:'Rest & weekly review',type:'rest',focus:'RECOVERY',detail:sun,body:'Ask: are feet pain-free? Is normal walking comfortable? Did fatigue settle within 24–48 hours? If not, repeat or reduce the week rather than progressing.',warm:'',stretch:stretch('rest')}
+ ];
+}
+function renderWeekDetail(w){selectedWeek=w;let sessions=weekSessionData(w);document.getElementById('selectedWeekTitle').textContent=`Week ${w} · Daily sessions`;document.getElementById('weekDetail').innerHTML=sessions.map(d=>`<div class="daycard"><div class="row"><h4>${d.day} · ${d.name}</h4><span class="focus">${d.focus}</span></div><p>${d.detail}</p>${d.body}<div class="stretch"><b>${d.warm?'PREP: ':''}</b>${d.warm||''}<br><b>FLEXIBILITY / COOL-DOWN:</b> ${d.stretch}</div>${d.type==='rest'?'':`<button class="btn secondary smallbtn" style="margin-top:10px" onclick="logPlanned('${d.type}','${d.day}: ${d.name}',${w})">LOG THIS DAY</button>`}</div>`).join('');}
+function renderWeeks(){
+ const p=phases[currentPhase];document.getElementById("phaseTitle").textContent=p.title;document.getElementById("phasePill").textContent=p.pill;document.getElementById("phaseDesc").textContent=p.desc;
+ const start=currentPhase*12+1,cw=currentWeek();let html="";
+ for(let w=start;w<start+12;w++){
+  let m=marchProgression[w-1],detail=`Tue run · Thu ${m[0]} km / ${m[1]} kg · Sat ${m[2]} km / ${m[3]} kg`;
+  html+=`<div class="weekrow ${w===cw?'current':''} ${w===selectedWeek?'selected':''}" onclick="renderWeekDetail(${w});renderWeeks()"><div class="weeknum">${String(w).padStart(2,"0")}</div><div class="wkinfo"><b>Week ${w}${w===cw?' · CURRENT':''}</b><div>${detail}</div></div><span class="tiny">${state.completed.includes(w)?'✓':'VIEW'}</span></div>`;
+ }
+ document.getElementById("weekList").innerHTML=html;
+ renderWeekDetail(selectedWeek>=start&&selectedWeek<start+12?selectedWeek:Math.max(start,Math.min(start+11,cw)));
+}
+function refreshAll(){
+ const cw=currentWeek(), logs=state.logs, marches=logs.filter(x=>x.type==="march"), km=marches.reduce((s,x)=>s+(+x.distance||0),0), load=marches.reduce((s,x)=>s+(+x.distance||0)*(+x.pack||0),0);
+ document.getElementById("dashWeek").textContent=String(cw).padStart(2,"0")+" / 36";document.getElementById("dashSessions").textContent=logs.length;document.getElementById("dashKm").textContent=km.toFixed(1)+" km";document.getElementById("dashLoad").textContent=load.toFixed(0)+" kg·km";
+ const pct=Math.round((state.completed.length/36)*100);document.getElementById("overallPct").textContent=pct+"%";document.getElementById("overallBar").style.width=pct+"%";
+ document.getElementById("todayPill").textContent="WEEK "+cw;
+ const today=new Date().getDay(), dayMap={1:0,2:1,3:2,4:3,5:4,6:5,0:6}, todays=weekSessionData(cw)[dayMap[today]],label=todays.name,desc=todays.detail;
+ document.getElementById("todayWorkout").innerHTML=`<b>${label}</b><p class="small muted">${desc}</p><p class="tiny">Open PLAN for the full session, exercises, warm-up and flexibility routine.</p>`;
+ let phase=cw<=12?0:cw<=24?1:2;document.getElementById("milestoneTitle").textContent=phases[phase].title;document.getElementById("milestoneText").textContent=phases[phase].desc;
+ document.getElementById("pMarches").textContent=marches.length;document.getElementById("pKm").textContent=km.toFixed(1);document.getElementById("pLongest").textContent=(marches.reduce((m,x)=>Math.max(m,+x.distance||0),0)).toFixed(1)+" km";document.getElementById("pHeaviest").textContent=(marches.reduce((m,x)=>Math.max(m,+x.pack||0),0)).toFixed(1)+" kg";
+ document.getElementById("recentLogs").innerHTML=logs.length?logs.slice().reverse().slice(0,8).map(x=>`<div class="logitem"><b>${escapeHtml(x.name||x.type)}</b><p>${x.date} · ${x.distance?x.distance+" km":""} ${x.pack?"· "+x.pack+" kg pack":""} ${x.duration?"· "+x.duration:""}</p></div>`).join(""):"No sessions logged yet.";
+ if(document.getElementById("plan").classList.contains("active"))renderWeeks();
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openLogForToday(){showScreen("log",document.querySelector('[data-screen="log"]'));setLogType("march",document.querySelector("#log .tab"));document.getElementById("logDate").value=new Date().toISOString().slice(0,10)}
+function logPlanned(type,name,week){showScreen('log',document.querySelector('[data-screen="log"]'));let btn=[...document.querySelectorAll('#log .tabs .tab')].find(x=>x.textContent.toLowerCase().includes(type==='march'?'loaded':type));setLogType(type,btn||document.querySelector('#log .tabs .tab'));document.getElementById('logDate').value=new Date().toISOString().slice(0,10);document.getElementById('logName').value=`Week ${week} · ${name}`;}
+function setLogType(t,btn){logType=t;document.getElementById("logType").value=t;document.querySelectorAll("#log .tabs .tab").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");document.getElementById("marchFields").classList.toggle("hidden",t!=="march");document.getElementById("runFields").classList.toggle("hidden",t!=="run");document.getElementById("strengthFields").classList.toggle("hidden",t!=="strength");}
+document.getElementById("logDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("logForm").addEventListener("submit",e=>{e.preventDefault();let x={id:Date.now(),type:logType,date:document.getElementById("logDate").value,name:document.getElementById("logName").value,rpe:document.getElementById("rpe").value,notes:document.getElementById("notes").value};
+ if(logType==="march"){x.distance=document.getElementById("distance").value;x.pack=document.getElementById("pack").value;x.duration=document.getElementById("duration").value;x.elevation=document.getElementById("elevation").value;}
+ if(logType==="run"){x.distance=document.getElementById("runDistance").value;x.duration=document.getElementById("runDuration").value;}
+ if(logType==="strength")x.notes=(document.getElementById("strengthNotes").value+"\n"+x.notes).trim();
+ state.logs.push(x);persist();e.target.reset();document.getElementById("logDate").value=new Date().toISOString().slice(0,10);alert("Session saved on this device.");});
+function startGPS(){if(!navigator.geolocation){alert("GPS is not available in this browser.");return}if(!window.isSecureContext){alert("GPS requires a secure HTTPS website. Host this app on GitHub Pages first.");return}if(gpsWatch!==null)return;gpsPoints=[];gpsKm=0;document.getElementById("gpsStatus").textContent="Requesting GPS permission…";gpsWatch=navigator.geolocation.watchPosition(pos=>{let p={lat:pos.coords.latitude,lon:pos.coords.longitude,ts:pos.timestamp,accuracy:pos.coords.accuracy};if(gpsPoints.length){let a=gpsPoints[gpsPoints.length-1];let d=haversine(a.lat,a.lon,p.lat,p.lon);if(d<.2&&p.accuracy<50)gpsKm+=d;}gpsPoints.push(p);document.getElementById("gpsDistance").textContent=gpsKm.toFixed(2)+" km";document.getElementById("gpsStatus").textContent="GPS recording";document.getElementById("gpsCoords").textContent=`${gpsPoints.length} GPS points · latest accuracy ±${Math.round(p.accuracy)} m`;},err=>{document.getElementById("gpsStatus").textContent="GPS error: "+err.message;stopGPS();},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});}
+function stopGPS(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;document.getElementById("gpsStatus").textContent="GPS stopped";}
+function haversine(a,b,c,d){const R=6371,rad=x=>x*Math.PI/180;let x=rad(c-a),y=rad(d-b),z=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(z))}
+function saveGPSLog(){stopGPS();if(gpsPoints.length<2){alert("Record a GPS session first.");return}let x={id:Date.now(),type:"march",date:new Date().toISOString().slice(0,10),name:"GPS tracked march",distance:gpsKm.toFixed(2),pack:"",duration:"",notes:"GPS points: "+gpsPoints.length,route:gpsPoints};state.logs.push(x);state.gps.push({id:x.id,points:gpsPoints});persist();gpsPoints=[];gpsKm=0;document.getElementById("gpsDistance").textContent="0.00 km";document.getElementById("gpsCoords").textContent="GPS session saved.";alert("GPS session saved on this device.");}
+function drawChart(){let c=document.getElementById("chart");if(!c)return;let ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let a=state.logs.filter(x=>x.type==="march").slice(-12),max=Math.max(5,...a.map(x=>+x.distance||0));ctx.strokeStyle="#33434f";ctx.lineWidth=1;for(let i=1;i<=4;i++){let y=h-25-(h-45)*i/4;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-8,y);ctx.stroke()}if(!a.length){ctx.fillStyle="#9aabb6";ctx.font="14px sans-serif";ctx.fillText("Log your first march to see progress",55,110);return}let bw=Math.min(32,(w-55)/a.length-6);a.forEach((x,i)=>{let bh=(+x.distance||0)/max*(h-55),xx=42+i*((w-55)/a.length);ctx.fillStyle="#a6b88a";ctx.fillRect(xx,h-25-bh,bw,bh);ctx.fillStyle="#9aabb6";ctx.font="10px sans-serif";ctx.fillText((+x.distance||0).toFixed(0),xx,h-30-bh);});}
+function saveStartDate(){state.startDate=document.getElementById("startDate").value;persist();alert("Programme start date saved.");}
+function saveBaseline(){state.baseline={bodyweight:document.getElementById("bodyweight").value,run:document.getElementById("baselineRun").value};persist();alert("Baseline saved.");}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="srpc-prep-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);}
+function importData(){let f=document.getElementById("importFile").files[0];if(!f){alert("Choose a backup JSON file first.");return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.logs))throw Error("Invalid backup");state=d;persist();alert("Backup restored.");}catch(e){alert("Could not read that backup file.");}};r.readAsText(f);}
+function resetData(){if(confirm("Delete all SRPC Prep logs and settings from this device? This cannot be undone. Export a backup first if needed.")){localStorage.removeItem("srpcPrepData");state={logs:[],startDate:"",baseline:{},gps:[],completed:[]};persist();location.reload();}}
+if(state.startDate)document.getElementById("startDate").value=state.startDate;if(state.baseline.bodyweight)document.getElementById("bodyweight").value=state.baseline.bodyweight;if(state.baseline.run)document.getElementById("baselineRun").value=state.baseline.run;
+renderWeeks();refreshAll();
+</script>
+</body></html>
