@@ -1,25 +1,21 @@
-# SRPC Prep — iPhone web app
+# SRPC Prep
 
-## What's included
-- Dark military/tactical mobile-first interface
-- Dashboard, 36-week programme framework and day-by-day sessions for all weeks
-- Strength exercise prescriptions, running/walking sessions, warm-ups, cool-downs and flexibility routines
-- Manual loaded-march, run, strength and other session logging
-- Optional GPS route-point capture (requires HTTPS and location permission)
-- Progress summaries and march-distance chart
-- Local browser storage, JSON export and import backup
+A free, phone-friendly training log and 36-week preparation plan.
 
-## Free iPhone setup
-1. Create a free GitHub account if you do not already have one.
-2. Create a **public** repository named `srpc-prep`.
-3. Upload `index.html` to the repository root.
-4. In the repository, open **Settings → Pages**.
-5. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish the site. Open the published `https://...github.io/srpc-prep/` address in Safari on your iPhone.
-7. In Safari, tap Share → **Add to Home Screen**.
+## Version 3 updates
+- Structured strength logging: add multiple exercises and record sets, reps and working weight (kg) for each.
+- Strength performance summary shows the best recorded working weight for each exercise.
+- Other activity logging supports walking, cycling, mobility/stretching, swimming and other conditioning, with duration and optional distance.
+- Progress screen includes strength and other-session counts and a more detailed recent activity history.
+- Existing march, run, GPS, programme, and local backup features are retained.
 
 ## Data and privacy
-Workout records are stored in localStorage in the browser on that iPhone. They are not automatically synced to iCloud or another device. Use Settings → Export Backup regularly. Clearing Safari website data can remove the records. GPS only starts after tapping Start GPS and granting permission. GPS requires HTTPS, which GitHub Pages provides.
+All training records are stored in browser local storage on the device. They are not automatically synced to iCloud or another device. Export a JSON backup regularly from Settings & Data. Keep using the same published website address and browser to retain existing records when updating the app.
 
-## Important
-The later weeks (13–36) are phase placeholders, not prescribed training loads. They need to be progressed after reviewing your response to the first 12 weeks and confirming the current 4/73 aptitude requirements. The march standards shown in the app are based on the figures you supplied and have not been independently verified.
+## Hosting
+Upload `index.html` to the same GitHub Pages repository/site you used for Version 2. Replace the old `index.html`; do not change the site address. Then reload the site in Safari. The app can be added to the iPhone Home Screen from Safari using Share → Add to Home Screen.
+
+GPS tracking requires HTTPS and location permission.
+
+## Training note
+This is a personal preparation framework. Confirm current aptitude requirements with 4/73 and adjust training based on recovery and symptoms.
