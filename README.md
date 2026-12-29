@@ -19,3 +19,10 @@ GPS tracking requires HTTPS and location permission.
 
 ## Training note
 This is a personal preparation framework. Confirm current aptitude requirements with 4/73 and adjust training based on recovery and symptoms.
+
+## Version 3.2 updates
+- Selecting **Log this day** for either strength day now pre-fills all planned exercises, sets and reps.
+- Each exercise has separate target-weight and actual-weight fields. Target weight carries forward the most recent recorded working weight for that exercise; if there is no previous entry, the target is left blank rather than guessing a safe load. All fields remain editable.
+- Progress & Performance now includes deadlift and shoulder-press progression graphs based on actual recorded working weights.
+- Recent activity now provides a Delete button for every logged record, with a confirmation prompt. Deleting a GPS-tracked march also removes its associated saved route points.
+- Existing local storage key (`srpcPrepData`) is unchanged to preserve compatibility with existing logs.
